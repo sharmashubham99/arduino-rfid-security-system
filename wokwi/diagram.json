@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "author": "Shubham Sharma",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_green", "top": -150, "left": 150, "attrs": { "color": "green", "label": "Granted" } },
+    { "type": "wokwi-led", "id": "led_red", "top": -150, "left": 200, "attrs": { "color": "red", "label": "Denied" } },
+    { "type": "wokwi-led", "id": "led_prog", "top": -150, "left": 250, "attrs": { "color": "yellow", "label": "Program" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -70, "left": 140, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": -70, "left": 190, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": -70, "left": 240, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": -160, "left": 320, "attrs": { "volume": "0.2" } },
+    { "type": "wokwi-servo", "id": "lock", "top": -170, "left": -120, "attrs": {} }
+  ],
+  "connections": [
+    [ "uno:4", "r1:2", "green", [] ],
+    [ "r1:1", "led_green:A", "green", [] ],
+    [ "led_green:C", "uno:GND.1", "black", [] ],
+    [ "uno:5", "r2:2", "red", [] ],
+    [ "r2:1", "led_red:A", "red", [] ],
+    [ "led_red:C", "uno:GND.1", "black", [] ],
+    [ "uno:7", "r3:2", "gold", [] ],
+    [ "r3:1", "led_prog:A", "gold", [] ],
+    [ "led_prog:C", "uno:GND.1", "black", [] ],
+    [ "uno:6", "buzzer:2", "purple", [] ],
+    [ "buzzer:1", "uno:GND.1", "black", [] ],
+    [ "uno:3", "lock:PWM", "orange", [] ],
+    [ "lock:V+", "uno:5V", "red", [] ],
+    [ "lock:GND", "uno:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
